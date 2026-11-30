@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" fill="none">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4f5f0"/><stop offset="1" stop-color="#e9eee8"/>
+    </linearGradient>
+    <linearGradient id="pad" x1=".2" y1="0" x2=".78" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e6e7e2"/>
+    </linearGradient>
+    <filter id="shadow" x="120" y="35" width="730" height="560" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <path id="shape" d="M476 112c68 0 96 38 88 101l-9 70c-6 47 24 94 51 140 22 37 5 70-43 74l-83 7c-20 2-35 12-49 29-25 30-76 30-101 0-14-17-29-27-49-29l-83-7c-48-4-65-37-43-74 27-46 57-93 51-140l-9-70c-8-63 20-101 88-101 43 0 74 16 95 16s52-16 96-16Z"/>
+  </defs>
+  <rect width="960" height="620" rx="12" fill="url(#ground)"/>
+  <ellipse cx="486" cy="498" rx="310" ry="55" fill="#35483f" opacity=".16" filter="url(#shadow)"/>
+  <g transform="rotate(-14 480 320)">
+    <use href="#shape" transform="translate(0 78) scale(1 .97)" fill="#d5d7d2"/>
+    <use href="#shape" transform="translate(0 48) scale(.99 .97)" fill="#f7f7f3" stroke="#dddeda" stroke-width="2"/>
+    <use href="#shape" transform="translate(0 18) scale(.985 .97)" fill="#e9eae6" stroke="#d9dcd7" stroke-width="2"/>
+    <use href="#shape" transform="translate(0 -10) scale(.98 .97)" fill="#fff" stroke="#e0e2dd" stroke-width="3"/>
+    <path d="M449 156c-14 24 8 48 0 76-8 29-20 46-1 67 18 19 39 14 51-5 12-21 2-46 11-72 9-25 15-45-1-63-16-17-47-19-60-3Z" fill="#8ed9bd" opacity=".92"/>
+    <path d="M457 169c10 8 24 8 35 0M454 188c12 8 27 8 39 0M453 207c12 8 27 8 40 0M451 227c13 8 28 8 41 0M451 246c12 8 27 8 40 0" stroke="#61b991" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+    <path d="M371 187c-45 3-77 37-78 74-1 31 17 50 47 47 25-3 43-20 54-49 10-27 9-72-23-72Zm217 0c45 3 77 37 78 74 1 31-17 50-47 47-25-3-43-20-54-49-10-27-9-72 23-72Z" fill="#f9faf7" stroke="#dedfda" stroke-width="3"/>
+  </g>
+</svg>

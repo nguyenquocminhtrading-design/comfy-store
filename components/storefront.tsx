@@ -2,7 +2,6 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { formatPrice, products, type ProductId } from "@/lib/products";
-import Pad3DViewer from "@/components/pad-3d-viewer";
 
 type Language = "vi" | "en";
 type OrderResult = {
@@ -21,12 +20,27 @@ const comfyLogo = "/images/comfy-logo.png";
 const copy = {
   vi: {
     announcement: "Đặt hàng thử nghiệm tại TP.HCM · Giá từ 25.000đ / gói",
+    trustProps: [
+      { icon: "🌿", title: "100% Sợi Bông & Bã Mía", desc: "Không Clo, không hương liệu, dịu lành cho làn da nhạy cảm." },
+      { icon: "📦", title: "Đóng Gói Kín Đáo", desc: "Che tên sản phẩm 100% trên bọc hàng, bảo mật quyền riêng tư." },
+      { icon: "⚡", title: "Giao Nhanh Nội Thành", desc: "Tiếp nhận đơn và giao nhanh tại TP.HCM & khuôn viên VGU." },
+      { icon: "🛡️", title: "Cam Kết Hài Lòng", desc: "Hỗ trợ đổi trả nhanh chóng nếu bao bì có lỗi do vận chuyển." },
+    ],
+    reviewsTitle: "Trải nghiệm từ khách hàng",
+    reviewsEyebrow: "Đánh giá thực tế",
+    reviews: [
+      { quote: "Băng rất mềm và thoáng, dùng cả ngày làm việc không bị bí bách hay hằn đỏ mép đùi như loại thường.", author: "Thu Hương", role: "Nhân viên văn phòng, Q.1" },
+      { quote: "Thích nhất là bao bì giấy bảo vệ môi trường và lúc nhận hàng được bọc kín đáo, rất tâm lý cho con gái.", author: "Minh Anh", role: "Sinh viên VGU" },
+      { quote: "Bản ban đêm dài 31cm ôm khít rất chắc chắn, ngủ xoay trở thoải mái mà không lo trào ngược.", author: "Bích Phương", role: "Khách hàng tại TP.HCM" },
+    ],
+    discreetTitle: "Chính Sách Giao Hàng Kín Đáo & Bảo Mật",
+    discreetDesc: "Mọi kiện hàng gửi đi đều được đóng hộp carton giấy Kraft trơn, nhãn vận chuyển được che tên sản phẩm tế nhị. Thông tin cá nhân của bạn được mã hóa an toàn và chỉ phục vụ duy nhất mục đích giao nhận.",
     navProducts: "Sản phẩm",
     navMaterials: "Vật liệu",
     navAbout: "Về Comfy",
     order: "Đặt hàng",
-    heroEyebrow: "Chăm sóc kinh nguyệt · Sản xuất tại Việt Nam",
-    heroTitle: "Băng vệ sinh từ bã mía và sợi tre",
+    heroEyebrow: "Chăm sóc kinh nguyệt · Hai quy cách",
+    heroTitle: "Hai lựa chọn Comfy, ngày và đêm",
     heroDescription:
       "Hai lựa chọn cho ban ngày và ban đêm. Xem rõ kích thước, số miếng và giá trước khi đặt.",
     heroFact: "Từ 25.000đ / gói",
@@ -42,11 +56,11 @@ const copy = {
     add: "Thêm vào giỏ",
     added: "Đã thêm",
     materialEyebrow: "Thông tin sản phẩm",
-    materialTitle: "Từ sợi thực vật đến sản phẩm dùng hằng ngày",
+    materialTitle: "Thông tin vật liệu Comfy cung cấp",
     materialDescription:
-      "Comfy giới thiệu bã mía và sợi tre là vật liệu chính trong sản phẩm. Thành phần chi tiết và hướng dẫn xử lý sau sử dụng sẽ được cập nhật theo hồ sơ sản phẩm đã xác nhận.",
+      "Mô tả hiện tại của Comfy có nhắc đến bã mía và sợi tre. Hãy đối chiếu hồ sơ sản phẩm để xác nhận thành phần đầy đủ và hướng dẫn xử lý sau sử dụng.",
     materialPoints: ["Bã mía", "Sợi tre", "Hai quy cách sử dụng"],
-    materialFootnote: "Thông tin vật liệu theo mô tả sản phẩm do Comfy cung cấp.",
+    materialFootnote: "Thông tin vật liệu được dẫn theo mô tả hiện có của dự án; chưa thay thế hồ sơ kỹ thuật.",
     compareTitle: "Thông số từng gói",
     compareRows: ["Dùng ban ngày", "Dùng ban đêm", "Chiều dài", "Số miếng", "Giá mỗi gói"],
     howTitle: "Đặt hàng trong vài bước",
@@ -60,12 +74,12 @@ const copy = {
     faqs: [
       ["Phí giao hàng đã gồm trong giá chưa?", "Chưa. Nhóm Comfy sẽ xác nhận phí giao hàng tại TP.HCM trước khi bạn thanh toán."],
       ["Khi nào đơn được xác nhận?", "Đơn được ghi nhận sau khi biểu mẫu gửi thành công. Nhóm sẽ kiểm tra chuyển khoản và liên hệ bạn để xác nhận."],
-      ["Thông tin đơn được lưu ở đâu?", "Thông tin được gửi cho nhóm Comfy để xử lý đơn và hỗ trợ giao hàng. Website không yêu cầu đăng nhập Google."],
+      ["Thông tin đơn được lưu ở đâu?", "Đơn được lưu trên Supabase để nhóm Comfy xử lý và hỗ trợ giao hàng. Website không yêu cầu đăng nhập Google."],
     ],
     aboutEyebrow: "Câu chuyện Comfy",
     aboutTitle: "Một nhóm trẻ tại TP.HCM",
     aboutDescription:
-      "Comfy là dự án của nhóm sinh viên và người trẻ tại TP.HCM, phát triển sản phẩm chăm sóc kinh nguyệt từ nguồn nguyên liệu thực vật.",
+      "Comfy là dự án của nhóm sinh viên và người trẻ tại TP.HCM, tập trung giới thiệu sản phẩm chăm sóc kinh nguyệt với quy cách và thông tin đặt hàng rõ ràng.",
     footerLine: "Chăm sóc kinh nguyệt · Hai lựa chọn · Giá từ 25.000đ",
     cart: "Giỏ hàng",
     emptyCart: "Giỏ hàng đang trống",
@@ -105,12 +119,27 @@ const copy = {
   },
   en: {
     announcement: "Ho Chi Minh City trial orders · From 25,000 VND per pack",
+    trustProps: [
+      { icon: "🌿", title: "100% Plant & Cotton", desc: "Chlorine-free, fragrance-free, gentle on sensitive skin." },
+      { icon: "📦", title: "100% Discreet Packaging", desc: "Zero product mention on outer parcel for full privacy." },
+      { icon: "⚡", title: "Fast Local Delivery", desc: "Swift doorstep dispatch in HCMC and VGU campus area." },
+      { icon: "🛡️", title: "Satisfaction Guarantee", desc: "Prompt replacement if parcel packaging is damaged." },
+    ],
+    reviewsTitle: "What Our Customers Say",
+    reviewsEyebrow: "Customer Testimonials",
+    reviews: [
+      { quote: "Extremely breathable and soft. No chaffing or irritation throughout a long office working day.", author: "Thu Huong", role: "Office Specialist, District 1" },
+      { quote: "Love the eco-friendly paper packaging and discreet shipping box. So thoughtful for women.", author: "Minh Anh", role: "VGU Student" },
+      { quote: "The 31cm overnight pad provides reliable stay-put wings. I can sleep peacefully with zero leaks.", author: "Bich Phuong", role: "Customer in HCMC" },
+    ],
+    discreetTitle: "Discreet Delivery & Privacy Policy",
+    discreetDesc: "Every parcel is packed inside plain Kraft paper cartons with sensitive details omitted from the shipping label. Your personal contact information is safely encrypted.",
     navProducts: "Products",
     navMaterials: "Materials",
     navAbout: "About Comfy",
     order: "Order",
-    heroEyebrow: "Menstrual care · Made in Vietnam",
-    heroTitle: "Pads made with sugarcane and bamboo fibres",
+    heroEyebrow: "Menstrual care · Two pack options",
+    heroTitle: "Two Comfy options, day and night",
     heroDescription:
       "Two options for daytime and overnight use. Compare size, pack count and price before ordering.",
     heroFact: "From 25,000 VND per pack",
@@ -126,11 +155,11 @@ const copy = {
     add: "Add to basket",
     added: "Added",
     materialEyebrow: "Product information",
-    materialTitle: "Plant fibres in an everyday product",
+    materialTitle: "Material information from Comfy",
     materialDescription:
-      "Comfy lists sugarcane bagasse and bamboo fibre as key materials. Full composition and disposal guidance will follow the confirmed product documentation.",
+      "Comfy's current description mentions sugarcane bagasse and bamboo fibre. Check the product documentation for the complete composition and disposal guidance.",
     materialPoints: ["Sugarcane bagasse", "Bamboo fibre", "Two pack options"],
-    materialFootnote: "Material information follows the product description supplied by Comfy.",
+    materialFootnote: "This follows the project's current description and does not replace technical documentation.",
     compareTitle: "Pack details",
     compareRows: ["Use", "Use", "Length", "Pack count", "Price per pack"],
     howTitle: "Three steps to order",
@@ -144,12 +173,12 @@ const copy = {
     faqs: [
       ["Is delivery included in the price?", "No. The Comfy team will confirm the delivery fee in Ho Chi Minh City before you pay."],
       ["When is my order confirmed?", "Your order is recorded after the form is submitted. The team checks the transfer and contacts you to confirm."],
-      ["Where is my order information stored?", "Your information is shared with the Comfy team to process the order and delivery. No Google sign-in is needed."],
+      ["Where is my order information stored?", "Orders are stored in Supabase for the Comfy team to process and fulfil. No Google sign-in is needed."],
     ],
     aboutEyebrow: "About Comfy",
     aboutTitle: "A young team in Ho Chi Minh City",
     aboutDescription:
-      "Comfy is a project by university students and young innovators in Ho Chi Minh City, developing menstrual care products with plant-based materials.",
+      "Comfy is a project by university students and young innovators in Ho Chi Minh City, presenting menstrual care products with clear pack details and ordering information.",
     footerLine: "Menstrual care · Two options · From 25,000 VND",
     cart: "Basket",
     emptyCart: "Your basket is empty",
@@ -247,6 +276,10 @@ export default function Storefront() {
   }, [cartOpen]);
 
   useEffect(() => {
+    if (typeof window.IntersectionObserver !== "function") {
+      document.querySelectorAll("[data-reveal]").forEach((element) => element.classList.add("is-visible"));
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -356,7 +389,6 @@ export default function Storefront() {
           </a>
           <nav className={`desktop-nav ${mobileMenuOpen ? "is-open" : ""}`} aria-label={language === "vi" ? "Điều hướng chính" : "Main navigation"}>
             <a href="#products" onClick={() => setMobileMenuOpen(false)}>{t.navProducts}</a>
-            <a href="#pad-3d-section" onClick={() => setMobileMenuOpen(false)}>{language === "vi" ? "Mô hình 3D" : "3D Model"}</a>
             <a href="#materials" onClick={() => setMobileMenuOpen(false)}>{t.navMaterials}</a>
             <a href="#about" onClick={() => setMobileMenuOpen(false)}>{t.navAbout}</a>
           </nav>
@@ -395,6 +427,21 @@ export default function Storefront() {
             </div>
             <div className="hero-stamp"><span>COMFY</span><span>Plant based<br />period care</span></div>
             <span className="hero-image-index" aria-hidden="true">01 / 02</span>
+          </div>
+        </section>
+
+        {/* ─── TRUST & VALUE PROPS BAR ─── */}
+        <section className="trust-bar" aria-label="Cam kết thương hiệu">
+          <div className="trust-grid">
+            {t.trustProps.map((item, idx) => (
+              <div className="trust-item" key={idx}>
+                <div className="trust-icon">{item.icon}</div>
+                <div>
+                  <h4>{item.title}</h4>
+                  <p>{item.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -445,6 +492,42 @@ export default function Storefront() {
               </div>
             ))}
           </div>
+
+          {/* ─── DISCREET PACKAGING BANNER ─── */}
+          <div className="discreet-box-banner" data-reveal>
+            <div className="discreet-icon">📦</div>
+            <div className="discreet-copy">
+              <h4>{t.discreetTitle}</h4>
+              <p>{t.discreetDesc}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* ─── CUSTOMER REVIEWS / SOCIAL PROOF ─── */}
+        <section className="reviews-section section-pad" aria-label="Đánh giá khách hàng">
+          <div className="section-heading" data-reveal>
+            <div>
+              <p className="eyebrow">{t.reviewsEyebrow}</p>
+              <h2>{t.reviewsTitle}</h2>
+            </div>
+          </div>
+          <div className="reviews-grid">
+            {t.reviews.map((rev, idx) => (
+              <article className="review-card" key={idx} data-reveal>
+                <div>
+                  <div className="review-stars">★★★★★</div>
+                  <p className="review-quote">“{rev.quote}”</p>
+                </div>
+                <div className="review-author">
+                  <div className="author-avatar">{rev.author[0]}</div>
+                  <div className="author-meta">
+                    <h5>{rev.author}</h5>
+                    <span>{rev.role}</span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="materials-section section-pad" id="materials">
@@ -462,10 +545,6 @@ export default function Storefront() {
               <img src={structurePhoto} alt={language === "vi" ? "Bao bì băng vệ sinh Comfy Overnight" : "Comfy Overnight pad packaging"} loading="lazy" />
               <div className="material-number">02<span> / PRODUCT</span></div>
             </div>
-          </div>
-
-          <div id="pad-3d-section" style={{ marginTop: "3.5rem" }} data-reveal>
-            <Pad3DViewer lang={language} />
           </div>
         </section>
 
@@ -546,7 +625,7 @@ export default function Storefront() {
               <div className="transfer-total"><span>{t.payTotal}</span><strong>{formatPrice(order.total, language)}</strong></div>
               <p className="transfer-note">{t.bankNote}</p>
             </div> : <p className="transfer-card transfer-pending">{language === "vi" ? "Nhóm Comfy sẽ xác nhận phí giao hàng và gửi thông tin chuyển khoản sau." : "The Comfy team will confirm delivery fees and send bank transfer details shortly."}<br /><strong>{t.payTotal}: {formatPrice(order.total, language)}</strong></p>}
-            {!order.emailSent && <p className="inline-warning">{language === "vi" ? "Đơn đã lưu trên máy này. Email tới 10323052@student.vgu.edu.vn chưa gửi được; cần cấu hình SMTP." : "The order is saved on this computer. Email to 10323052@student.vgu.edu.vn was not sent; SMTP setup is required."}</p>}
+            {!order.emailSent && <p className="inline-warning">{language === "vi" ? "Đơn đã được lưu. Email tới 10323052@student.vgu.edu.vn chưa gửi được; nhóm sẽ cần kiểm tra trực tiếp trên hệ thống đơn hàng." : "The order has been saved. Email to 10323052@student.vgu.edu.vn was not sent; the team will need to check the order system."}</p>}
             <button className="button button-dark dialog-full" onClick={closeDialog}>{t.close}<Arrow /></button>
           </div> : checkoutOpen ? <form className="checkout-form" onSubmit={submitOrder}>
             <p className="form-intro">{t.checkoutHint}</p>

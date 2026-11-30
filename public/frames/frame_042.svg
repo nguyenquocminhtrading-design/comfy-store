@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+    <defs>
+      <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f8fafc" />
+        <stop offset="50%" stop-color="#f1f5f9" />
+        <stop offset="100%" stop-color="#e2e8f0" />
+      </linearGradient>
+      <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="15" stdDeviation="25" flood-color="#0f172a" flood-opacity="0.06" />
+      </filter>
+    </defs>
+    
+    <!-- Nền Studio Lighting -->
+    <rect width="1080" height="1080" fill="url(#bgGrad)" />
+    
+    <!-- Vòng tròn nền studio tinh tế -->
+    <circle cx="540" cy="590" r="380" fill="#ffffff" opacity="0.6" filter="url(#softShadow)" />
+    <ellipse cx="540" cy="880" rx="320" ry="60" fill="rgba(15, 23, 42, 0.05)" filter="blur(10px)" />
+
+    <!-- 8 Khối hình học Layer -->
+    
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="540" cy="828.28" rx="110" ry="240" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="820.28" rx="110" ry="240" fill="#dcfce7" stroke="#86efac" stroke-width="2" />
+          
+          
+            <text x="675" y="825.28" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#475569" opacity="0.64">
+              L1: Base Film
+            </text>
+            <line x1="650" y1="820.28" x2="670" y2="820.28" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.64" />
+          
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="540" cy="735.2" rx="95" ry="220" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="727.2" rx="95" ry="220" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" />
+          
+          
+            <text x="660" y="732.2" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#475569" opacity="0.64">
+              L2: Core Cushion 1
+            </text>
+            <line x1="635" y1="727.2" x2="655" y2="727.2" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.64" />
+          
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="540" cy="648.62" rx="90" ry="210" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="640.62" rx="90" ry="210" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+          
+          
+            <text x="655" y="645.62" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#475569" opacity="0.64">
+              L3: Core Cushion 2
+            </text>
+            <line x1="630" y1="640.62" x2="650" y2="640.62" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.64" />
+          
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="540" cy="562.04" rx="85" ry="200" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="554.04" rx="85" ry="200" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+          
+          
+            <text x="650" y="559.04" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#475569" opacity="0.64">
+              L4: Core Cushion 3
+            </text>
+            <line x1="625" y1="554.04" x2="645" y2="554.04" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.64" />
+          
+        </g>
+      
+        <g opacity="0.9712">
+          <!-- Cánh trái -->
+          <ellipse cx="360.8" cy="467.46000000000004" rx="75" ry="90" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" />
+          <!-- Cánh phải -->
+          <ellipse cx="719.2" cy="467.46000000000004" rx="75" ry="90" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" />
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="540" cy="388.88" rx="100" ry="230" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="380.88" rx="100" ry="230" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+          
+          
+            <text x="665" y="385.88" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#475569" opacity="0.64">
+              L6: Top Soft Sheet
+            </text>
+            <line x1="640" y1="380.88" x2="660" y2="380.88" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.64" />
+          
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="540" cy="295.79999999999995" rx="55" ry="130" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="287.79999999999995" rx="55" ry="130" fill="#ccfbf1" stroke="#5eead4" stroke-width="2" />
+          
+          
+            <text x="620" y="292.79999999999995" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#475569" opacity="0.64">
+              L7: Center Base Plate
+            </text>
+            <line x1="595" y1="287.79999999999995" x2="615" y2="287.79999999999995" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.64" />
+          
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="540" cy="189.71999999999997" rx="42.5" ry="110" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="181.71999999999997" rx="42.5" ry="110" fill="#4db6ac" stroke="#004d40" stroke-width="3" />
+          
+            <!-- Viền hoa văn dập nổi vùng teal -->
+            <ellipse cx="540" cy="181.71999999999997" rx="30.357142857142858" ry="84.61538461538461" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="4,4" opacity="0.8" />
+            <line x1="540" y1="121.71999999999997" x2="540" y2="241.71999999999997" stroke="#ffffff" stroke-width="2" opacity="0.8" />
+          
+          
+            <text x="607.5" y="186.71999999999997" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#475569" opacity="0.64">
+              L8: Center Active Teal Zone
+            </text>
+            <line x1="582.5" y1="181.71999999999997" x2="602.5" y2="181.71999999999997" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.64" />
+          
+        </g>
+      
+
+    <!-- Nhãn trạng thái & Chú thích Concept -->
+    <g transform="translate(60, 80)">
+      <rect width="210" height="34" rx="17" fill="#ccfbf1" />
+      <text x="105" y="22" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">
+        EXPLODED CONCEPT • FRAME 42/60
+      </text>
+    </g>
+
+    <!-- Watermark Concept Disclaimers -->
+    <text x="540" y="1030" font-family="system-ui, sans-serif" font-size="15" font-weight="500" fill="#64748b" text-anchor="middle">
+      Minh họa concept, không mô tả cấu tạo chính thức của sản phẩm Comfy
+    </text>
+  </svg>

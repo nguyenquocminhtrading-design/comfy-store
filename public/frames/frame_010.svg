@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+    <defs>
+      <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f8fafc" />
+        <stop offset="50%" stop-color="#f1f5f9" />
+        <stop offset="100%" stop-color="#e2e8f0" />
+      </linearGradient>
+      <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="15" stdDeviation="25" flood-color="#0f172a" flood-opacity="0.06" />
+      </filter>
+    </defs>
+    
+    <!-- Nền Studio Lighting -->
+    <rect width="1080" height="1080" fill="url(#bgGrad)" />
+    
+    <!-- Vòng tròn nền studio tinh tế -->
+    <circle cx="540" cy="590" r="380" fill="#ffffff" opacity="0.6" filter="url(#softShadow)" />
+    <ellipse cx="540" cy="880" rx="320" ry="60" fill="rgba(15, 23, 42, 0.05)" filter="blur(10px)" />
+
+    <!-- 8 Khối hình học Layer -->
+    
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="551.1477206378015" cy="639" rx="87.39272043689141" ry="240" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="631" rx="87.39272043689141" ry="240" fill="#dcfce7" stroke="#86efac" stroke-width="2" />
+          
+          
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="551.1477206378015" cy="600" rx="75.47553128640622" ry="220" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="592" rx="75.47553128640622" ry="220" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" />
+          
+          
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="551.1477206378015" cy="567.5" rx="71.50313490291116" ry="210" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="559.5" rx="71.50313490291116" ry="210" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+          
+          
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="551.1477206378015" cy="535" rx="67.53073851941609" ry="200" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="527" rx="67.53073851941609" ry="200" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+          
+          
+        </g>
+      
+        <g opacity="1">
+          <!-- Cánh trái -->
+          <ellipse cx="599.2221048543863" cy="494.5" rx="37.20828932039487" ry="90" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" />
+          <!-- Cánh phải -->
+          <ellipse cx="480.7778951456137" cy="494.5" rx="37.20828932039487" ry="90" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" />
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="551.1477206378015" cy="470" rx="79.44792766990129" ry="230" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="462" rx="79.44792766990129" ry="230" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+          
+          
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="551.1477206378015" cy="431" rx="43.696360218445705" ry="130" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="423" rx="43.696360218445705" ry="130" fill="#ccfbf1" stroke="#5eead4" stroke-width="2" />
+          
+          
+        </g>
+      
+        <g>
+          <!-- Bóng đổ nhẹ -->
+          <ellipse cx="551.1477206378015" cy="379" rx="33.765369259708045" ry="110" fill="rgba(15, 23, 42, 0.04)" />
+          <!-- Thân layer -->
+          <ellipse cx="540" cy="371" rx="33.765369259708045" ry="110" fill="#4db6ac" stroke="#004d40" stroke-width="3" />
+          
+            <!-- Viền hoa văn dập nổi vùng teal -->
+            <ellipse cx="540" cy="371" rx="24.118120899791464" ry="84.61538461538461" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="4,4" opacity="0.8" />
+            <line x1="540" y1="311" x2="540" y2="431" stroke="#ffffff" stroke-width="2" opacity="0.8" />
+          
+          
+        </g>
+      
+
+    <!-- Nhãn trạng thái & Chú thích Concept -->
+    <g transform="translate(60, 80)">
+      <rect width="210" height="34" rx="17" fill="#ccfbf1" />
+      <text x="105" y="22" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">
+        TURNTABLE 360° • FRAME 10/60
+      </text>
+    </g>
+
+    <!-- Watermark Concept Disclaimers -->
+    <text x="540" y="1030" font-family="system-ui, sans-serif" font-size="15" font-weight="500" fill="#64748b" text-anchor="middle">
+      Minh họa concept, không mô tả cấu tạo chính thức của sản phẩm Comfy
+    </text>
+  </svg>
