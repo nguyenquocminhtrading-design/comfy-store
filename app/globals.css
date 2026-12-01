@@ -342,7 +342,10 @@ h1, h2, h3, p { margin-top: 0; }
   .about-copy { min-height: 260px; }
   .about-copy > p:not(.eyebrow) { margin: 15px 0; font-size: 12px; }
   .about-mark { right: 0; bottom: -20px; font-size: 74px; }
-  .site-footer { padding: 31px 22px 19px; }
+  .site-footer { padding: 31px 22px 84px; }
+  .trust-grid { grid-template-columns: 1fr; gap: 18px; }
+  .reviews-grid { grid-template-columns: 1fr; gap: 18px; }
+  .discreet-box-banner { padding: 20px 18px; flex-direction: column; align-items: flex-start; gap: 12px; }
   .footer-top { grid-template-columns: 1fr auto; gap: 15px; padding-bottom: 20px; }
   .footer-top > p { grid-column: 1 / -1; grid-row: 2; }
   .site-footer nav { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; flex-wrap: wrap; gap: 22px; }
@@ -416,6 +419,8 @@ h1, h2, h3, p { margin-top: 0; }
   .product-image-wrap, .product-image-wrap img { min-height: clamp(260px, 31vw, 340px); }
   .product-info { min-height: 230px; }
   .product-info p { font-size: 13px; }
+  .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 }
 
 @media (min-width: 761px) and (max-width: 900px) {
