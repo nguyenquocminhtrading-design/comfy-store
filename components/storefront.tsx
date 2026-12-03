@@ -625,7 +625,7 @@ export default function Storefront() {
               <div className="transfer-total"><span>{t.payTotal}</span><strong>{formatPrice(order.total, language)}</strong></div>
               <p className="transfer-note">{t.bankNote}</p>
             </div> : <p className="transfer-card transfer-pending">{language === "vi" ? "Nhóm Comfy sẽ xác nhận phí giao hàng và gửi thông tin chuyển khoản sau." : "The Comfy team will confirm delivery fees and send bank transfer details shortly."}<br /><strong>{t.payTotal}: {formatPrice(order.total, language)}</strong></p>}
-            {!order.emailSent && <p className="inline-warning">{language === "vi" ? "Đơn đã được lưu. Email tới 10323052@student.vgu.edu.vn chưa gửi được; nhóm sẽ cần kiểm tra trực tiếp trên hệ thống đơn hàng." : "The order has been saved. Email to 10323052@student.vgu.edu.vn was not sent; the team will need to check the order system."}</p>}
+            {!order.emailSent && <p className="inline-warning">{language === "vi" ? "Đơn đã được lưu. Email tới songminh688@gmail.com chưa gửi được; nhóm sẽ cần kiểm tra trực tiếp trên hệ thống đơn hàng." : "The order has been saved. Email to 10323052@student.vgu.edu.vn was not sent; the team will need to check the order system."}</p>}
             <button className="button button-dark dialog-full" onClick={closeDialog}>{t.close}<Arrow /></button>
           </div> : checkoutOpen ? <form className="checkout-form" onSubmit={submitOrder}>
             <p className="form-intro">{t.checkoutHint}</p>

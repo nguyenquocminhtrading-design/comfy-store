@@ -17,7 +17,7 @@ type IncomingOrder = {
   consent?: unknown;
 };
 
-const NOTIFICATION_EMAIL = "10323052@student.vgu.edu.vn";
+const NOTIFICATION_EMAIL = "songminh688@gmail.com";
 const text = (value: unknown, maxLength: number) =>
   typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 
